@@ -139,10 +139,18 @@ function Index() {
     const form = e.currentTarget;
     setSending(true);
     setBtnLabel("Wird gesendet...");
+
+    const formData = new FormData(form);
+    const rawDate = formData.get("wunschdatum");
+    if (typeof rawDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+      const [y, m, d] = rawDate.split("-");
+      formData.set("wunschdatum", `${d}.${m}.${y}`);
+    }
+
     try {
       const res = await fetch("https://formspree.io/f/mzdlloey", {
         method: "POST",
-        body: new FormData(form),
+        body: formData,
         headers: { Accept: "application/json" },
       });
       if (res.ok) {
