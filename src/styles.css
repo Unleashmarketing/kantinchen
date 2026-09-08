@@ -647,10 +647,16 @@
     .events-list { grid-template-columns: 1fr 1fr; }
     .events-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .gallery-grid-extended { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
-    .gallery-grid-extended .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .gallery-grid-extended { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; grid-auto-flow: dense; }
+    .gallery-grid-extended .gallery-item,
+    .gallery-grid-extended .gallery-item:nth-child(1),
     .gallery-grid-extended .gallery-item:nth-child(5),
-    .gallery-grid-extended .gallery-item:nth-child(9) { grid-column: span 2; }
+    .gallery-grid-extended .gallery-item:nth-child(8),
+    .gallery-grid-extended .gallery-item:nth-child(9),
+    .gallery-grid-extended .gallery-item:nth-child(11) {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
     .menu-grid { grid-template-columns: 1fr 1fr; }
     .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
     .gallery-item:nth-child(4) { grid-column: span 2; }
@@ -662,9 +668,20 @@
     .events-list { grid-template-columns: 1fr; }
     .gallery-grid { grid-template-columns: 1fr; }
     .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: 1; }
-    .gallery-grid-extended .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-grid-extended {
+      grid-template-columns: 1fr;
+      grid-auto-rows: 260px;
+      grid-auto-flow: row;
+    }
+    .gallery-grid-extended .gallery-item,
+    .gallery-grid-extended .gallery-item:nth-child(1),
     .gallery-grid-extended .gallery-item:nth-child(5),
-    .gallery-grid-extended .gallery-item:nth-child(8) { grid-column: 1; }
+    .gallery-grid-extended .gallery-item:nth-child(8),
+    .gallery-grid-extended .gallery-item:nth-child(9),
+    .gallery-grid-extended .gallery-item:nth-child(11) {
+      grid-column: auto;
+      grid-row: auto;
+    }
     .menu-grid { grid-template-columns: 1fr 1fr; }
     .trust-bar { column-gap: 1.5rem; }
     .trust-item { font-size: 0.72rem; }
