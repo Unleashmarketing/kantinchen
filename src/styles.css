@@ -628,11 +628,12 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem; max-width: 1200px; margin: 0 auto;
     grid-auto-rows: 220px;
+    grid-auto-flow: dense;
   }
   .gallery-grid-extended .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
   .gallery-grid-extended .gallery-item:nth-child(5) { grid-column: span 2; }
-  .gallery-grid-extended .gallery-item:nth-child(9) { grid-column: span 2; }
-  .gallery-grid-extended .gallery-item:nth-child(13) { grid-column: span 2; }
+  .gallery-grid-extended .gallery-item:nth-child(8) { grid-column: span 2; }
+  .gallery-grid-extended .gallery-item:nth-child(11) { grid-column: span 2; }
 
   /* ─── RESPONSIVE ──────────────────────────── */
   @media (max-width: 900px) {
