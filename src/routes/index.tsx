@@ -46,6 +46,7 @@ const galleryImages: [string, string][] = [
   ["/img/erdbeer-cupcakes.jpeg", "Erdbeer-Cupcakes mit Vanillecreme"],
   ["/img/Kantinchen56.jpeg", "Truck im Weinberg"],
   ["/img/Kantinchen59.jpeg", "Truck am See"],
+  ["/img/foodtruck-weinberg.jpeg", "Foodtruck im Weinberg"],
   ["/img/Kantinchen22.jpeg", "Truck tagsüber"],
   ["/img/Kantinchen66.jpeg", "Truck Guitar Summit"],
   ["/img/Kantinchen8.jpeg", "Sandwich auf dem Grill"],
