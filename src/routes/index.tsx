@@ -438,22 +438,32 @@ function Index() {
                 <div className="contact-detail-icon"><MapPin size={18} /></div>
                 <div className="contact-detail-text"><strong>Adresse</strong>Christoph-Kröwerath-Straße 132</div>
               </div>
-              <div className="contact-detail">
-                <div className="contact-detail-icon"><Phone size={18} /></div>
-                <div className="contact-detail-text">
-                  <strong>Telefon</strong>
-                  <a href="tel:+491726676787" style={{ color: "inherit", textDecoration: "none" }}>+49 172 6676787</a>
+                <div className="contact-detail">
+                  <div className="contact-detail-icon"><Phone size={18} /></div>
+                  <div className="contact-detail-text">
+                    <strong>Telefon</strong>
+                    <a
+                      href="tel:+491726676787"
+                      onClick={gtagContactConversion}
+                      style={{ color: "inherit", textDecoration: "none" }}
+                    >
+                      +49 172 6676787
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="contact-detail">
-                <div className="contact-detail-icon"><Mail size={18} /></div>
-                <div className="contact-detail-text">
-                  <strong>E-Mail</strong>
-                  <a href="mailto:laras-kantinchen@email.de" style={{ color: "inherit", textDecoration: "none" }}>
-                    laras-kantinchen@email.de
-                  </a>
+                <div className="contact-detail">
+                  <div className="contact-detail-icon"><Mail size={18} /></div>
+                  <div className="contact-detail-text">
+                    <strong>E-Mail</strong>
+                    <a
+                      href="mailto:laras-kantinchen@email.de"
+                      onClick={gtagContactConversion}
+                      style={{ color: "inherit", textDecoration: "none" }}
+                    >
+                      laras-kantinchen@email.de
+                    </a>
+                  </div>
                 </div>
-              </div>
             </div>
           </div>
           <div className="contact-form anim fade-up">
