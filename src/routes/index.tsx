@@ -91,6 +91,15 @@ function gtagReportConversion(url?: string) {
   return false;
 }
 
+// Google Ads Conversion: Kantinchen - Kontakt (Telefon-/E-Mail-Klick)
+function gtagContactConversion() {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "conversion", {
+      send_to: "AW-16711717313/DDnTCMPs4NccEMGj4qA-",
+    });
+  }
+}
+
 function InstagramIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
