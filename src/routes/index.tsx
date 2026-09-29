@@ -69,6 +69,28 @@ const menuItems: [string, string][] = [
   ["/img/salsicia-kartoffelsalat.jpg", "Salsicia mit Kartoffelsalat"],
 ];
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+// Google Ads Conversion: Kantinchen - Lead-Formular senden
+function gtagReportConversion(url?: string) {
+  const callback = () => {
+    if (typeof url !== "undefined") {
+      window.location.href = url;
+    }
+  };
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "conversion", {
+      send_to: "AW-16711717313/WFIyCLuJ39ccEMGj4qA-",
+      event_callback: callback,
+    });
+  }
+  return false;
+}
+
 function InstagramIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
@@ -155,6 +177,7 @@ function Index() {
         headers: { Accept: "application/json" },
       });
       if (res.ok) {
+        gtagReportConversion();
         form.reset();
         setSent(true);
       } else {
