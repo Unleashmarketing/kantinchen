@@ -7,36 +7,29 @@ import {
   Building2,
   MapPin,
   Utensils,
-  Phone,
-  Mail,
-  Send,
   ArrowRight,
   Eye,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { events } from "@/data/events";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { SiteNav } from "@/components/site/SiteNav";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { ContactSection } from "@/components/site/ContactSection";
 
+const TITLE = "Foodtruck mieten Mannheim & Heidelberg | Laras Kantinchen";
+const DESCRIPTION =
+  "Foodtruck mieten in Mannheim, Heidelberg und der Rhein-Neckar-Region: Catering für Hochzeiten, Firmenevents und Festivals. Seit 2016 mit Oldtimer-Foodtrucks unterwegs.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Laras Kantinchen – Nostalgie, Kult & geiler Geschmack" },
-      {
-        name: "description",
-        content:
-          "Foodtruck-Catering für Hochzeiten, Firmenevents und Festivals in der Region Rhein-Main & Rhein-Neckar. Seit 2016 mit Oldtimer-Foodtrucks unterwegs.",
-      },
-      {
-        property: "og:title",
-        content: "Laras Kantinchen – Nostalgie, Kult & geiler Geschmack",
-      },
-      {
-        property: "og:description",
-        content:
-          "Foodtruck-Catering für Hochzeiten, Firmenevents und Festivals in der Region Rhein-Main & Rhein-Neckar. Seit 2016 mit Oldtimer-Foodtrucks unterwegs.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
     ],
+    links: [{ rel: "canonical", href: "https://laras-kantinchen.de/" }],
   }),
   component: Index,
 });
@@ -69,37 +62,6 @@ const menuItems: [string, string][] = [
   ["/img/salsicia-kartoffelsalat.jpg", "Salsicia mit Kartoffelsalat"],
 ];
 
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-// Google Ads Conversion: Kantinchen - Lead-Formular senden
-function gtagReportConversion(url?: string) {
-  const callback = () => {
-    if (typeof url !== "undefined") {
-      window.location.href = url;
-    }
-  };
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "conversion", {
-      send_to: "AW-16711717313/WFIyCLuJ39ccEMGj4qA-",
-      event_callback: callback,
-    });
-  }
-  return false;
-}
-
-// Google Ads Conversion: Kantinchen - Kontakt (Telefon-/E-Mail-Klick)
-function gtagContactConversion() {
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "conversion", {
-      send_to: "AW-16711717313/DDnTCMPs4NccEMGj4qA-",
-    });
-  }
-}
-
 function InstagramIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
@@ -124,10 +86,6 @@ function FacebookIcon() {
 
 function Index() {
   useScrollReveal();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [btnLabel, setBtnLabel] = useState("Anfrage absenden");
-  const [sending, setSending] = useState(false);
   const [cookieHidden, setCookieHidden] = useState(true);
   const [visits, setVisits] = useState<number | null>(null);
 
@@ -166,74 +124,9 @@ function Index() {
     setCookieHidden(true);
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setSending(true);
-    setBtnLabel("Wird gesendet...");
-
-    const formData = new FormData(form);
-    const rawDate = formData.get("wunschdatum");
-    if (typeof rawDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
-      const [y, m, d] = rawDate.split("-");
-      formData.set("wunschdatum", `${d}.${m}.${y}`);
-    }
-
-    try {
-      const res = await fetch("https://formspree.io/f/mzdlloey", {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-      });
-      if (res.ok) {
-        gtagReportConversion();
-        form.reset();
-        setSent(true);
-      } else {
-        setBtnLabel("Fehler – bitte erneut versuchen");
-        setSending(false);
-      }
-    } catch {
-      setBtnLabel("Fehler – bitte erneut versuchen");
-      setSending(false);
-    }
-  };
-
-  const navLinkStyle = menuOpen
-    ? ({
-        display: "flex",
-        flexDirection: "column",
-        position: "fixed",
-        top: 72,
-        left: 0,
-        right: 0,
-        background: "#fff",
-        padding: "2rem",
-        gap: "1.5rem",
-        borderBottom: "1px solid #eee",
-        zIndex: 99,
-      } as React.CSSProperties)
-    : undefined;
-
   return (
     <>
-      {/* NAV */}
-      <nav id="main-nav">
-        <a href="#" className="nav-logo">
-          <img src="/img/LK_Logo_ohne_black_lang.png" alt="Laras Kantinchen" className="nav-logo-img" />
-        </a>
-        <ul className="nav-links" style={navLinkStyle}>
-          <li><a href="#about">Über uns</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#speisen">Speisen</a></li>
-          <li><a href="#events">Events</a></li>
-          <li><a href="#galerie">Galerie</a></li>
-          <li><a href="#kontakt" className="nav-cta">Jetzt anfragen</a></li>
-        </ul>
-        <div className="nav-burger" id="burger" onClick={() => setMenuOpen((o) => !o)}>
-          <span></span><span></span><span></span>
-        </div>
-      </nav>
+      <SiteNav />
 
       {/* HERO */}
       <section className="hero">
@@ -242,10 +135,10 @@ function Index() {
           <div className="hero-image-overlay"></div>
         </div>
         <div className="hero-content">
-          <h1 className="hero-h1">Liebe ist die<br />wichtigste Zutat.</h1>
+          <h1 className="hero-h1">Foodtruck Catering für Events<br />in der Rhein-Neckar-Region</h1>
           <p className="hero-sub">
-            Vom Foodtruck bis zur Hochzeit – wir bringen Leidenschaft, Stil und ehrlichen Geschmack zu deiner
-            Veranstaltung. Überall in der Region.
+            Liebe ist die wichtigste Zutat – wir bringen Leidenschaft, Stil und ehrlichen Geschmack zu deiner
+            Hochzeit, deinem Firmenevent oder Geburtstag. Überall in der Region.
           </p>
           <div className="hero-buttons">
             <a href="#kontakt" className="btn-primary">Jetzt anfragen</a>
@@ -423,123 +316,9 @@ function Index() {
         </div>
       </div>
 
-      {/* CONTACT */}
-      <section className="contact" id="kontakt">
-        <div className="contact-grid">
-          <div className="contact-info anim fade-up">
-            <span className="section-label">Kontakt</span>
-            <h2 className="section-title">Bereit für dein kulinarisches Abenteuer?</h2>
-            <p className="section-sub">
-              Schreib uns! Wir beißen nicht, versprochen. Für Anfragen rund um dein Event – wir melden uns schnell
-              zurück.
-            </p>
-            <div style={{ marginTop: "2rem" }}>
-              <div className="contact-detail">
-                <div className="contact-detail-icon"><MapPin size={18} /></div>
-                <div className="contact-detail-text"><strong>Adresse</strong>Christoph-Kröwerath-Straße 132</div>
-              </div>
-                <div className="contact-detail">
-                  <div className="contact-detail-icon"><Phone size={18} /></div>
-                  <div className="contact-detail-text">
-                    <strong>Telefon</strong>
-                    <a
-                      href="tel:+491726676787"
-                      onClick={gtagContactConversion}
-                      style={{ color: "inherit", textDecoration: "none" }}
-                    >
-                      +49 172 6676787
-                    </a>
-                  </div>
-                </div>
-                <div className="contact-detail">
-                  <div className="contact-detail-icon"><Mail size={18} /></div>
-                  <div className="contact-detail-text">
-                    <strong>E-Mail</strong>
-                    <a
-                      href="mailto:laras-kantinchen@email.de"
-                      onClick={gtagContactConversion}
-                      style={{ color: "inherit", textDecoration: "none" }}
-                    >
-                      laras-kantinchen@email.de
-                    </a>
-                  </div>
-                </div>
-            </div>
-          </div>
-          <div className="contact-form anim fade-up">
-            {!sent && (
-              <form onSubmit={handleSubmit} id="contact-form">
-                <input type="hidden" name="_subject" value="Neue Anfrage von laras-kantinchen.de" />
-                <input type="text" name="_gotcha" style={{ display: "none" }} />
-                <div className="form-row row-uneven">
-                  <div className="form-group"><label>Vorname *</label><input type="text" name="vorname" placeholder="Max" required /></div>
-                  <div className="form-group"><label>Nachname *</label><input type="text" name="nachname" placeholder="Mustermann" required /></div>
-                </div>
-                <div className="form-group"><label>Firmenname</label><input type="text" name="firma" placeholder="Optional" /></div>
-                <div className="form-row row-uneven">
-                  <div className="form-group"><label>Wunschdatum *</label><input type="date" name="wunschdatum" required /></div>
-                  <div className="form-group"><label>Personenanzahl (min. 45) *</label><input type="number" name="personenanzahl" placeholder="80" min={45} required /></div>
-                </div>
-                <div className="form-group"><label>Ort / PLZ *</label><input type="text" name="ort" placeholder="z. B. Mannheim, 68159" required /></div>
-                <div className="form-row">
-                  <div className="form-group"><label>E-Mail *</label><input type="email" name="email" placeholder="max@mail.de" required /></div>
-                  <div className="form-group"><label>Telefon *</label><input type="tel" name="telefon" placeholder="+49 ..." required /></div>
-                </div>
-                <div className="form-group">
-                  <label>Deine Nachricht *</label>
-                  <textarea name="nachricht" placeholder="Was planst du? Erzähl uns von deinem Event..." required />
-                </div>
-                <button type="submit" className="form-submit" disabled={sending}>
-                  {btnLabel} <Send size={16} />
-                </button>
-              </form>
-            )}
-            {sent && (
-              <div
-                style={{
-                  marginTop: "1.2rem",
-                  padding: "1rem 1.2rem",
-                  background: "#f0fdf4",
-                  borderRadius: 12,
-                  border: "1.5px solid #86efac",
-                  color: "#166534",
-                  fontSize: "0.92rem",
-                  fontWeight: 600,
-                  textAlign: "center",
-                }}
-              >
-                Vielen Dank! Deine Anfrage wurde gesendet. Wir melden uns bald.
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      <ContactSection subjectSource="laras-kantinchen.de" />
 
-      {/* FOOTER */}
-      <footer>
-        <div className="footer-inner">
-          <a href="#" className="footer-logo">
-            <img
-              src="/img/LK_Logo_ohne_black_lang.png"
-              alt="Laras Kantinchen"
-              style={{ height: 52, width: "auto", filter: "invert(1)" }}
-            />
-          </a>
-          <ul className="footer-links">
-            <li><a href="#about">Über uns</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#speisen">Speisen</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
-            <li><Link to="/impressum">Impressum</Link></li>
-            <li><Link to="/datenschutz">Datenschutz</Link></li>
-          </ul>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 Laras Kantinchen. Alle Rechte vorbehalten.</span>
-          <span>Powered by LB.Graphics</span>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* VISITOR BADGE */}
       <div className="social-badges">

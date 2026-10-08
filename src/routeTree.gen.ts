@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as FoodtruckMietenRouteImport } from './routes/foodtruck-mieten'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as EventIdRouteImport } from './routes/event.$id'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const DatenschutzRoute = DatenschutzRouteImport.update({
   id: '/datenschutz',
   path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodtruckMietenRoute = FoodtruckMietenRouteImport.update({
+  id: '/foodtruck-mieten',
+  path: '/foodtruck-mieten',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImpressumRoute = ImpressumRouteImport.update({
@@ -38,12 +44,14 @@ const EventIdRoute = EventIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/foodtruck-mieten': typeof FoodtruckMietenRoute
   '/impressum': typeof ImpressumRoute
   '/event/$id': typeof EventIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/foodtruck-mieten': typeof FoodtruckMietenRoute
   '/impressum': typeof ImpressumRoute
   '/event/$id': typeof EventIdRoute
 }
@@ -51,20 +59,29 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/foodtruck-mieten': typeof FoodtruckMietenRoute
   '/impressum': typeof ImpressumRoute
   '/event/$id': typeof EventIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/datenschutz' | '/impressum' | '/event/$id'
+  fullPaths:
+    '/' | '/datenschutz' | '/foodtruck-mieten' | '/impressum' | '/event/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/datenschutz' | '/impressum' | '/event/$id'
-  id: '__root__' | '/' | '/datenschutz' | '/impressum' | '/event/$id'
+  to: '/' | '/datenschutz' | '/foodtruck-mieten' | '/impressum' | '/event/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/datenschutz'
+    | '/foodtruck-mieten'
+    | '/impressum'
+    | '/event/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DatenschutzRoute: typeof DatenschutzRoute
+  FoodtruckMietenRoute: typeof FoodtruckMietenRoute
   ImpressumRoute: typeof ImpressumRoute
   EventIdRoute: typeof EventIdRoute
 }
@@ -83,6 +100,13 @@ declare module '@tanstack/react-router' {
       path: '/datenschutz'
       fullPath: '/datenschutz'
       preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foodtruck-mieten': {
+      id: '/foodtruck-mieten'
+      path: '/foodtruck-mieten'
+      fullPath: '/foodtruck-mieten'
+      preLoaderRoute: typeof FoodtruckMietenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/impressum': {
@@ -105,6 +129,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DatenschutzRoute: DatenschutzRoute,
+  FoodtruckMietenRoute: FoodtruckMietenRoute,
   ImpressumRoute: ImpressumRoute,
   EventIdRoute: EventIdRoute,
 }

@@ -8,6 +8,7 @@ export const Route = createFileRoute("/impressum")({
       { property: "og:title", content: "Impressum – Laras Kantinchen" },
       { property: "og:description", content: "Impressum und Anbieterkennzeichnung von Laras Kantinchen." },
     ],
+    links: [{ rel: "canonical", href: "https://laras-kantinchen.de/impressum" }],
   }),
   component: Impressum,
 });

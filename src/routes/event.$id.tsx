@@ -19,6 +19,7 @@ export const Route = createFileRoute("/event/$id")({
         { property: "og:title", content: `${ev.title} – Laras Kantinchen` },
         { property: "og:description", content: ev.description.slice(0, 155) },
       ],
+      links: [{ rel: "canonical", href: `https://laras-kantinchen.de/event/${ev.id}` }],
     };
   },
   component: EventDetail,

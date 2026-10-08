@@ -8,6 +8,7 @@ export const Route = createFileRoute("/datenschutz")({
       { property: "og:title", content: "Datenschutzerklärung – Laras Kantinchen" },
       { property: "og:description", content: "Informationen zur Verarbeitung personenbezogener Daten bei Laras Kantinchen." },
     ],
+    links: [{ rel: "canonical", href: "https://laras-kantinchen.de/datenschutz" }],
   }),
   component: Datenschutz,
 });
