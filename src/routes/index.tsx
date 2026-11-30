@@ -144,7 +144,6 @@ function Index() {
           </p>
           <div className="hero-buttons">
             <a href="#kontakt" className="btn-primary">Jetzt anfragen</a>
-            <a href="#about" className="btn-outline">Mehr erfahren</a>
           </div>
         </div>
         <a href="#about" className="hero-scroll">
