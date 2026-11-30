@@ -11,8 +11,6 @@ const routes = [
   "/event/3",
   "/blog",
   "/blog/ideen-firmen-weihnachtsfeier-foodtruck",
-  "/blog/foodtruck-hochzeit",
-  "/blog/foodtruck-mieten-checkliste",
 ];
 
 const { default: server } = await import("../dist/server/index.mjs");
