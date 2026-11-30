@@ -24,77 +24,59 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "ideen-firmen-weihnachtsfeier-foodtruck",
-    title: "10 Ideen für deine Firmen-Weihnachtsfeier mit Foodtruck",
+    title: "Weihnachtsfeier auf dem Firmenhof: gemeinsam feiern mit Foodtruck",
     category: "Firmenevents",
     date: "2026-11-30",
     readingMinutes: 4,
     img: "/img/Kantinchen10.jpeg",
     imgAlt: "Laras Kantinchen Foodtruck am Abend",
     excerpt:
-      "Kein Festsaal, keine Sitzordnung: So wird die Weihnachtsfeier mit einem Oldtimer-Foodtruck auf dem Firmengelände zu einem Abend, über den das Team noch lange spricht.",
+      "Zum Jahresabschluss muss es nicht immer ins Restaurant gehen. Wie aus dem eigenen Firmengelände ein gemütlicher Treffpunkt wird – mit frischem Essen vom Foodtruck und Zeit füreinander.",
     summary:
-      "Die Weihnachtsfeier, über die im Januar noch gesprochen wird, findet selten im Festsaal statt. Ein Oldtimer-Foodtruck auf dem Firmengelände, frisch gegrilltes Pastrami und ein lockeres Beisammensein bringen das Team dort zusammen, wo es das ganze Jahr arbeitet.",
+      "Eine Firmen-Weihnachtsfeier mit Foodtruck verbindet gutes Essen mit einer ungezwungenen Atmosphäre. Auf dem eigenen Gelände lässt sich der Arbeitstag gemeinsam ausklingen – wenn Platz, Wetterschutz und Ablauf vorher gut abgestimmt sind.",
     intro:
-      "Hier sind zehn Ideen, die eine Firmen-Weihnachtsfeier mit Foodtruck besonders machen – und die sich ohne großen Aufwand umsetzen lassen.",
+      "Das letzte Projekt ist geschafft, die letzten Termine stehen noch im Kalender und irgendwo zwischen Jahresendspurt und Urlaub soll auch das Team zusammenkommen. Dafür braucht es nicht unbedingt einen großen Festsaal. Vielleicht ist der richtige Ort schon da: euer Firmenhof. Mit Laras Kantinchen wird aus dem vertrauten Platz ein Treffpunkt zum Essen, Reden und Feiern. Diese Gedanken helfen euch bei der Planung.",
     sections: [
       {
-        heading: "1. Der Truck kommt zu euch, nicht umgekehrt",
+        heading: "Vom Arbeitsort zum Treffpunkt",
         paragraphs: [
-          "Kein Saal, keine Anfahrt fürs Team, keine Sitzordnung. Wir rollen mit unserem Oldtimer-Foodtruck direkt auf euer Firmengelände. Ihr kümmert euch um eure Gäste, wir uns ums Essen.",
+          "Wo morgens noch geparkt oder angeliefert wird, kann am Abend Platz für eine Weihnachtsfeier sein. Unser Oldtimer-Foodtruck bringt einen neuen Mittelpunkt aufs Gelände. Rundherum entsteht Raum für Gespräche – auch mit Kolleginnen und Kollegen, denen man sonst nur kurz im Flur begegnet.",
+          "Schaut euch den vorgesehenen Platz vorab gemeinsam an: Wie kommt der Truck dorthin? Wo können die Gäste stehen oder sitzen? Welche Wege müssen frei bleiben? Wenn diese Fragen geklärt sind, lässt sich der Rest viel entspannter planen.",
         ],
       },
       {
-        heading: "2. Frisch zubereitet statt Warmhalteplatte",
+        heading: "Ein Menü, das zu eurem Team passt",
         paragraphs: [
-          "Bei uns wird direkt am Truck gegrillt. Jeder holt sich sein Essen frisch ab – und wer gerade erst aus dem letzten Meeting kommt, bekommt es genauso heiß wie alle anderen.",
+          "Bei Laras Kantinchen steht gegrilltes Pastrami im Mittelpunkt – zum Beispiel als Harry, Sally oder Maxi. Für einen winterlichen Abend ist auch Raclette eine schöne Wahl. Statt einfach ein Standardmenü zu übernehmen, stimmen wir das Angebot mit euch ab.",
+          "Fragt vorher im Team nach unterschiedlichen Essenswünschen und Unverträglichkeiten und gebt sie bei der Anfrage mit an. So können wir gemeinsam besprechen, welche Auswahl zu euren Gästen passt. Und wenn zum Abschluss noch etwas Süßes gewünscht ist, können Cupcakes das Menü ergänzen.",
         ],
       },
       {
-        heading: "3. Pastrami als Hauptdarsteller",
+        heading: "Gemütlich wird es nicht nur durch Lichterketten",
         paragraphs: [
-          "Gegrilltes Pastrami ist unsere Spezialität: als Harry, Sally oder Maxi. Das ist etwas anderes als das übliche Weihnachtsmenü – und genau deshalb bleibt es in Erinnerung.",
+          "Ein beleuchteter Truck, ein paar geschmückte Tische und dezente Musik können dem Firmenhof eine ganz andere Stimmung geben. Im Dezember zählt aber vor allem, dass sich eure Gäste wohlfühlen: Denkt neben der Dekoration auch an einen geschützten Aufenthaltsbereich und ausreichend Sitzmöglichkeiten.",
+          "Überlegt euch außerdem eine Lösung für Regen oder kalten Wind. Ein überdachter Bereich oder ein nahe gelegener Innenraum kann die Feier angenehm ergänzen. Welche Aufstellung vor Ort sinnvoll ist, besprecht ihr am besten schon bei der Planung.",
         ],
       },
       {
-        heading: "4. Raclette für die Winterstimmung",
+        heading: "Dem Abend einen Rahmen geben – und dann Luft lassen",
         paragraphs: [
-          "Geschmolzener Käse passt in die kalte Jahreszeit wie kaum etwas anderes. Unser Raclette bringt Winterstimmung auf den Teller, ganz ohne Tischgrill und Abwasch.",
+          "Ein gemeinsamer Start hilft, damit die Feier nicht zwischen letzten E-Mails und Telefonaten untergeht. Legt eine Uhrzeit fest, zu der ihr euch trefft, und stimmt mit uns ab, wann das Essen beginnt. Danach darf der Abend ruhig ohne enges Programm weitergehen.",
+          "Wer möchte, kann einen kurzen Jahresrückblick einbauen oder ein paar Fotos aus dem Teamalltag zeigen. Eine lange Ansprache ist dafür nicht nötig. Oft sind gerade die Gespräche beim Essen das, wofür im Arbeitsalltag zu wenig Zeit bleibt.",
         ],
       },
       {
-        heading: "5. Etwas für alle Geschmäcker",
+        heading: "Die kleinen Organisationsfragen früh klären",
         paragraphs: [
-          "Im Team isst nicht jeder gleich. Neben Pastrami gehören zum Beispiel auch Curry und Raclette zu unserem Angebot. Das Menü stimmen wir vorab mit euch ab, damit für alle etwas dabei ist.",
+          "Datum, Ort und ungefähre Gästezahl sind ein guter Anfang für eure Anfrage. Hilfreich sind außerdem der gewünschte Zeitrahmen und Informationen zum Stellplatz. Benennt im Team eine Ansprechperson, bei der die Absprachen zusammenlaufen.",
+          "Auch die Getränke gehören auf die Planungsliste. Bei uns könnt ihr neben dem Foodtruck einen Getränke- und Kühlwagen anfragen. Klärt rechtzeitig, was ihr selbst organisiert und was wir übernehmen sollen – dann gibt es am Abend weniger offene Fragen.",
         ],
       },
       {
-        heading: "6. Süßes Finale mit Cupcakes",
+        heading: "Ein Jahresabschluss, der sich nach eurem Team anfühlt",
         paragraphs: [
-          "Zum Abschluss etwas Süßes: Unsere Cupcakes sind schnell in der Hand, sehen gut aus und machen die Runde, während man weiter zusammensteht.",
-        ],
-      },
-      {
-        heading: "7. Getränke gleich mit dabei",
-        paragraphs: [
-          "Bei uns bekommt ihr alles aus einer Hand – vom Foodtruck bis zum Getränke- und Kühlwagen. Ihr müsst also nicht mehrere Anbieter koordinieren.",
-        ],
-      },
-      {
-        heading: "8. Feiern unter der Woche",
-        paragraphs: [
-          "Freitage und Samstage im Dezember sind erfahrungsgemäß zuerst vergeben. Wer unter der Woche feiert, hat bessere Chancen auf den Wunschtermin – und viele Teams feiern ohnehin lieber direkt nach Feierabend.",
-        ],
-      },
-      {
-        heading: "9. Der Firmenhof wird zum kleinen Weihnachtsmarkt",
-        paragraphs: [
-          "Ein paar Stehtische, Lichterketten und ein Oldtimer-Truck als Mittelpunkt: Mehr braucht es nicht, damit aus dem Parkplatz ein Ort wird, an dem man gern noch bleibt.",
-        ],
-      },
-      {
-        heading: "10. Danke sagen, ohne Rede",
-        paragraphs: [
-          "Am Ende des Jahres geht es um Wertschätzung. Ein gutes Essen, frisch zubereitet und für alle gleich, sagt das manchmal deutlicher als jede Ansprache.",
+          "Ob ihr nach Feierabend noch zwei Stunden zusammenbleibt oder einen längeren Abend plant: Die Weihnachtsfeier muss zu euch passen. Nicht jedes Team braucht Spiele, ein Motto oder ein großes Unterhaltungsprogramm. Gutes Essen und ein bewusst freigehaltener Termin können schon viel ausmachen.",
+          "Wenn ihr euren Jahresabschluss mit Laras Kantinchen feiern möchtet, schickt uns eure Eckdaten. Gemeinsam schauen wir, wie unser Foodtruck zu eurer Weihnachtsfeier passt.",
         ],
       },
     ],
