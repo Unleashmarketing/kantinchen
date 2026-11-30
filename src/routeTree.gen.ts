@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as FoodtruckMietenRouteImport } from './routes/foodtruck-mieten'
 import { Route as ImpressumRouteImport } from './routes/impressum'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as EventIdRouteImport } from './routes/event.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +37,16 @@ const ImpressumRoute = ImpressumRouteImport.update({
   path: '/impressum',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventIdRoute = EventIdRouteImport.update({
   id: '/event/$id',
   path: '/event/$id',
@@ -46,14 +58,18 @@ export interface FileRoutesByFullPath {
   '/datenschutz': typeof DatenschutzRoute
   '/foodtruck-mieten': typeof FoodtruckMietenRoute
   '/impressum': typeof ImpressumRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/event/$id': typeof EventIdRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
   '/foodtruck-mieten': typeof FoodtruckMietenRoute
   '/impressum': typeof ImpressumRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/event/$id': typeof EventIdRoute
+  '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,21 +77,38 @@ export interface FileRoutesById {
   '/datenschutz': typeof DatenschutzRoute
   '/foodtruck-mieten': typeof FoodtruckMietenRoute
   '/impressum': typeof ImpressumRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/event/$id': typeof EventIdRoute
+  '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/datenschutz' | '/foodtruck-mieten' | '/impressum' | '/event/$id'
+    | '/'
+    | '/datenschutz'
+    | '/foodtruck-mieten'
+    | '/impressum'
+    | '/blog/$slug'
+    | '/event/$id'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/datenschutz' | '/foodtruck-mieten' | '/impressum' | '/event/$id'
+  to:
+    | '/'
+    | '/datenschutz'
+    | '/foodtruck-mieten'
+    | '/impressum'
+    | '/blog/$slug'
+    | '/event/$id'
+    | '/blog'
   id:
     | '__root__'
     | '/'
     | '/datenschutz'
     | '/foodtruck-mieten'
     | '/impressum'
+    | '/blog/$slug'
     | '/event/$id'
+    | '/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -83,7 +116,9 @@ export interface RootRouteChildren {
   DatenschutzRoute: typeof DatenschutzRoute
   FoodtruckMietenRoute: typeof FoodtruckMietenRoute
   ImpressumRoute: typeof ImpressumRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   EventIdRoute: typeof EventIdRoute
+  BlogIndexRoute: typeof BlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +151,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImpressumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/event/$id': {
       id: '/event/$id'
       path: '/event/$id'
@@ -131,7 +180,9 @@ const rootRouteChildren: RootRouteChildren = {
   DatenschutzRoute: DatenschutzRoute,
   FoodtruckMietenRoute: FoodtruckMietenRoute,
   ImpressumRoute: ImpressumRoute,
+  BlogSlugRoute: BlogSlugRoute,
   EventIdRoute: EventIdRoute,
+  BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

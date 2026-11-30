@@ -33,6 +33,9 @@ export function SiteFooter() {
             </Link>
           </li>
           <li>
+            <Link to="/blog">Blog</Link>
+          </li>
+          <li>
             <Link to="/" hash="kontakt">
               Kontakt
             </Link>

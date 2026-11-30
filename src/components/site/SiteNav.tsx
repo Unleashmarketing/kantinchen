@@ -56,6 +56,9 @@ export function SiteNav() {
           </Link>
         </li>
         <li>
+          <Link to="/blog">Blog</Link>
+        </li>
+        <li>
           <Link to="/" hash="kontakt" className="nav-cta">
             Jetzt anfragen
           </Link>

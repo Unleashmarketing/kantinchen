@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Blog
+- Blog articles live as data in `src/data/blog.ts` and render through `src/routes/blog.index.tsx` and `src/routes/blog.$slug.tsx`. Why: the site is exported statically for GitHub Pages, so content must be available at build time.
+- Every new blog slug must also be added to the `routes` list in `scripts/export-github-pages.mjs`. Why: pages missing from that list are not exported and return 404 on the live domain.
