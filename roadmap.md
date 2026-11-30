@@ -1,0 +1,3 @@
+- [x] Startbereich auf dem Handy ohne abgeschnittenen Text oder überlappende Schaltflächen anpassen.
+- [x] „Uns buchen“ von den Events direkt hinter die Speisen verschieben.
+- [x] Handyansicht und Anfrage-Link prüfen.

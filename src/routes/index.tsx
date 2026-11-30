@@ -28,6 +28,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://laras-kantinchen.de/" }],
   }),
@@ -252,6 +254,9 @@ function Index() {
             </div>
           ))}
         </div>
+        <div className="menu-booking">
+          <a href="#kontakt" className="btn-primary">Uns buchen</a>
+        </div>
       </section>
 
       {/* EVENTS */}
@@ -261,9 +266,6 @@ function Index() {
             <span className="section-label">Wo wir als nächstes sind</span>
             <h2 className="section-title" style={{ marginBottom: 0 }}>Kommende Termine</h2>
           </div>
-          <a href="#kontakt" className="btn-outline" style={{ color: "var(--black)", borderColor: "var(--black)" }}>
-            Uns buchen
-          </a>
         </div>
         <div className="events-list stagger-wrap" id="events-list">
           {events.map((ev) => (
